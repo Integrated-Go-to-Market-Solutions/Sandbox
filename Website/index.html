@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luna Yoga | Private & Group Yoga in Nature</title>
+  <meta name="description" content="Bright, natural yoga classes for private lessons, groups, beach yoga, and wellness retreats.">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f9f7f1;
+      color: #1e293b;
+      font-smoothing: antialiased;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, rgba(229, 231, 217, 0.95), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(207, 240, 223, 0.85), transparent 28%),
+        #f9f7f1;
+    }
+
+    button, a {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .hero {
+      display: grid;
+      align-items: center;
+      min-height: 75vh;
+      gap: 2rem;
+      padding-top: 3rem;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: #5e6d77;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0 1.6rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 45px rgba(45, 52, 65, 0.08);
+    }
+
+    .primary {
+      background: #f4e9d2;
+      color: #1f2937;
+    }
+
+    .secondary {
+      background: transparent;
+      color: #1f2937;
+      border-color: rgba(31, 41, 55, 0.18);
+    }
+
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-label {
+      margin: 0 0 1rem;
+      color: #667085;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .cards-section h2,
+    .about-section h2,
+    .contact-section h2 {
+      margin-top: 0;
+      font-size: clamp(2rem, 2.6vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .cards-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 1.5rem;
+      padding: 1.75rem;
+      box-shadow: 0 10px 30px rgba(20, 28, 48, 0.05);
+    }
+
+    .card h3 {
+      margin: 0 0 0.75rem;
+    }
+
+    .card p {
+      margin: 0;
+      line-height: 1.75;
+      color: #475569;
+    }
+
+    .about-section {
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    .about-highlights {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .about-highlights div {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .about-highlights strong {
+      display: block;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .testimonial-section {
+      display: flex;
+      justify-content: center;
+    }
+
+    .testimonial-card {
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 2rem;
+      padding: 2rem;
+    }
+
+    .quote {
+      font-size: 1.3rem;
+      line-height: 1.85;
+      margin: 0 0 1rem;
+      color: #334155;
+    }
+
+    .credit {
+      margin: 0;
+      color: #64748b;
+    }
+
+    .contact-section {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .contact-section p {
+      max-width: 720px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Nature-centered yoga for private and group gatherings</span>
+        <h1>Light, grounded movement for your next private lesson or outdoor retreat.</h1>
+        <p>
+          Offering one-on-one sessions, small groups, weekend wellness escapes, beach yoga, and celebration classes for bachelorette and bachelor
+          gatherings.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="button primary">Book your free consultation</a>
+          <a href="#offerings" class="button secondary">See offerings</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="offerings" class="section cards-section">
+      <p class="section-label">Offerings</p>
+      <h2>Custom classes designed for your rhythm, group size, and location.</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>Private Lessons</h3>
+          <p>Personalized yoga sessions tailored to your body, breath, and intention.</p>
+        </article>
+        <article class="card">
+          <h3>Group Gatherings</h3>
+          <p>Joyful movement for friends, families, and small teams outside of the studio.</p>
+        </article>
+        <article class="card">
+          <h3>Beach & Outdoor Yoga</h3>
+          <p>Gentle flows that connect you to fresh air, sunlight, and ocean or park surroundings.</p>
+        </article>
+        <article class="card">
+          <h3>Weekend Retreats</h3>
+          <p>Weekend getaways focused on restorative movement, breath, and community.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about-section">
+      <div>
+        <p class="section-label">About</p>
+        <h2>A warm, open approach to teaching yoga wherever you gather.</h2>
+        <p>
+          I specialize in creating calm, uplifting experiences for individuals and groups. Whether you want private support, a celebration class,
+          or a weekend in nature, I bring a bright and inviting practice that feels accessible and grounding.
+        </p>
+      </div>
+      <div class="about-highlights">
+        <div>
+          <strong>Private sessions</strong>
+          <p>One-on-one lessons for mindful alignment, breathing, and a practice built around your goals.</p>
+        </div>
+        <div>
+          <strong>Events & celebrations</strong>
+          <p>Bachelorette, bachelor, birthday, and wellness-focused group classes designed for joyful connection.</p>
+        </div>
+        <div>
+          <strong>Outdoor spaces</strong>
+          <p>Beach, park, backyard, or retreat spaces are welcome — wherever the environment feels light and open.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonial-section">
+      <div class="testimonial-card">
+        <p class="quote">"The outdoor yoga session felt so grounding and uplifting — exactly what our group needed."</p>
+        <p class="credit">— Sarah, private lesson client</p>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div>
+        <p class="section-label">Start something calming</p>
+        <h2>Let's plan your next class or retreat.</h2>
+        <p>
+          Open to teaching private lessons, group events, beach yoga, weekend getaways, and special celebrations. Reach out to discuss your ideal schedule,
+          location, and class format.
+        </p>
+        <a href="mailto:hello@lunayoga.example" class="button primary">Email to connect</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
