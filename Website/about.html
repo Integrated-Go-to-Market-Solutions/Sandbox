@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me | Luna Yoga</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1e2e1e;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(130, 175, 140, 0.12) 0%, transparent 48%),
+        radial-gradient(ellipse at 88% 75%, rgba(100, 155, 175, 0.1) 0%, transparent 44%),
+        radial-gradient(ellipse at 55% 5%, rgba(160, 200, 165, 0.07) 0%, transparent 38%),
+        radial-gradient(ellipse at 20% 90%, rgba(120, 170, 160, 0.08) 0%, transparent 40%),
+        #f8f6f1;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 1.5rem; max-width: 1080px; margin: 0 auto;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; color: #2d4a2d;
+    }
+    .nav-brand svg { opacity: 0.7; }
+    .nav-links { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav-links a {
+      padding: 0.5rem 1rem; border-radius: 999px;
+      border: 1px solid rgba(90,122,90,0.22);
+      background: rgba(255,255,255,0.75);
+      font-size: 0.875rem; color: #2d4a2d;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover {
+      background: #5a7a5a; color: #fff; border-color: #5a7a5a;
+      box-shadow: 0 3px 12px rgba(90,122,90,0.2);
+    }
+
+    .page-shell { max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+    .eyebrow {
+      display: inline-block; margin-bottom: 1rem; color: #7a9a8a;
+      letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.75rem; font-weight: 600;
+    }
+    h1 { margin: 0 0 1.25rem; font-size: clamp(2.2rem, 3.2vw, 3.5rem); line-height: 1.06; letter-spacing: -0.04em; color: #1a281a; }
+
+    /* ── Hero bio ── */
+    .bio-hero {
+      display: grid; grid-template-columns: 1fr 420px;
+      gap: 3.5rem; align-items: start; padding-top: 2rem; padding-bottom: 3rem;
+    }
+    .bio-text p { font-size: 1.05rem; line-height: 1.88; color: #3a5a3a; margin: 0 0 1.25rem; }
+    .bio-text p:last-child { margin: 0; }
+
+    .bio-photo {
+      border-radius: 1.75rem; overflow: hidden;
+      aspect-ratio: 3/4;
+      box-shadow: 0 16px 50px rgba(30,60,30,0.12);
+      position: sticky; top: 6rem;
+    }
+    .bio-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ── Peace divider ── */
+    .peace-divider {
+      display: flex; align-items: center; gap: 1.25rem;
+      margin: 1rem 0 2rem; opacity: 0.28;
+    }
+    .peace-divider::before, .peace-divider::after {
+      content: ''; flex: 1; height: 1px; background: #5a7a5a;
+    }
+    .peace-divider svg { flex-shrink: 0; color: #5a7a5a; }
+
+    /* ── Highlights ── */
+    .highlights {
+      display: grid; gap: 1.1rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-bottom: 3rem;
+    }
+    .highlight-card {
+      background: rgba(255,255,255,0.88); border: 1px solid rgba(150,185,155,0.2);
+      border-radius: 1.25rem; padding: 1.6rem;
+      box-shadow: 0 3px 16px rgba(30,60,30,0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .highlight-card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(30,60,30,0.08); }
+    .highlight-card h3 { margin: 0 0 0.6rem; font-size: 0.95rem; color: #2d4a2d; font-weight: 600; }
+    .highlight-card p { margin: 0; line-height: 1.78; color: #4a6a4a; font-size: 0.93rem; }
+
+    /* ── Story blocks ── */
+    .story-section h2 { font-size: clamp(1.6rem, 2.1vw, 2.3rem); margin: 0 0 1.5rem; color: #1a281a; letter-spacing: -0.03em; }
+    .story-blocks { display: flex; flex-direction: column; gap: 0.875rem; }
+    .story-block {
+      background: rgba(255,255,255,0.82); border-radius: 1.1rem;
+      padding: 1.35rem 1.5rem; border: 1px solid rgba(150,185,155,0.18);
+      border-left: 3px solid rgba(90,122,90,0.35);
+    }
+    .story-block strong { display: block; margin-bottom: 0.45rem; font-size: 0.95rem; color: #2d4a2d; }
+    .story-block p { margin: 0; color: #4a6a4a; line-height: 1.78; font-size: 0.93rem; }
+
+    @media (max-width: 780px) {
+      .bio-hero { grid-template-columns: 1fr; }
+      .bio-photo { position: static; aspect-ratio: 4/3; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="navbar">
+      <a href="index.html" class="nav-brand">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="2" x2="12" y2="22"/>
+          <line x1="12" y1="12" x2="4.2" y2="19.5"/>
+          <line x1="12" y1="12" x2="19.8" y2="19.5"/>
+        </svg>
+        Luna Yoga
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="book.html">Book a Session</a>
+        <a href="blogs.html">Blogs</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <span class="eyebrow">About Me</span>
+    <h1>Hello! My name is Ella Brown.</h1>
+
+    <div class="bio-hero">
+      <div class="bio-text">
+        <p>I'm originally from Cazenovia, a small lake town in Upstate New York. After graduating from St. Lawrence University, where I studied Sociology, Sports and Exercise Science, and Education while playing lacrosse, I made the move to Charleston, South Carolina to embrace coastal life.</p>
+        <p>I've been practicing yoga since I was 15 years old, specifically Baptiste Power Yoga. Being introduced to this practice was a gift that truly changed my life. It was the first time I felt both physically and mentally grounded, and I haven't stopped practicing since.</p>
+        <p>After finishing college and wrapping up my lacrosse career, my goal was to complete my 200-hour yoga teacher training — and that's exactly what I did. I earned my certification through Charleston Power Yoga, where I completed my 200-hour and assisting trainings, and had the incredible opportunity to attend a live workshop with Baron Baptiste himself.</p>
+        <p>After completing my training, I attended a yoga retreat in Nosara, Costa Rica. I was immersed in a beautiful place alongside the most amazing group of women. My heart felt open and my mind was free of worry.</p>
+        <p>My goal is to open the door to self-discovery of both the mind and the body.</p>
+      </div>
+      <div class="bio-photo">
+        <img src="yoga images/ella-certificate.jpg" alt="Ella Brown with her 200-hour yoga teaching certificate">
+      </div>
+    </div>
+
+    <div class="peace-divider">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="2" x2="12" y2="22"/>
+        <line x1="12" y1="12" x2="4.2" y2="19.5"/>
+        <line x1="12" y1="12" x2="19.8" y2="19.5"/>
+      </svg>
+    </div>
+
+    <div class="highlights">
+      <div class="highlight-card">
+        <h3>Baptiste Power Yoga</h3>
+        <p>Practicing since age 15. Baptiste Power Yoga was the first time I felt both physically and mentally grounded — and I haven't stopped since.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>200-Hour Certified</h3>
+        <p>Certified through Charleston Power Yoga, with assisting training and the opportunity to study with Baron Baptiste in a live workshop.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>Nosara, Costa Rica</h3>
+        <p>Attended a retreat in Nosara immersed in nature alongside an incredible group of women. Heart open, mind free.</p>
+      </div>
+    </div>
+
+    <div class="story-section">
+      <h2>My story</h2>
+      <div class="story-blocks">
+        <div class="story-block">
+          <strong>Athlete turned instructor</strong>
+          <p>After finishing college and wrapping up my lacrosse career at St. Lawrence, completing my 200-hour teacher training was the natural next step.</p>
+        </div>
+        <div class="story-block">
+          <strong>Rooted in Charleston</strong>
+          <p>I moved to Charleston to embrace coastal life, and the ocean has only deepened my connection to movement and breath.</p>
+        </div>
+        <div class="story-block">
+          <strong>Wherever the ground takes us</strong>
+          <p>Whether barefoot on the beach, in a sun-drenched park, or on a grassy backyard — I love bringing practice to places that feel most alive.</p>
+        </div>
+        <div class="story-block">
+          <strong>My intention</strong>
+          <p>To open the door to self-discovery of both the mind and the body, and share this special practice with as many people as possible.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
